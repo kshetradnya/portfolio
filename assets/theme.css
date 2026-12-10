@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Kshetradnya Patole — shared theme
+   One palette, one type system, one set of moving parts for every page:
+   true black + graphite, a single light-blue accent, the ✦ mark, grain,
+   the ring cursor and the blue page wipe.
+   ========================================================================== */
+
+:root{
+  /* palette: true black + one ice-blue accent */
+  --ink:#07080B;          /* near-black: page ground */
+  --ink-2:#0E1117;        /* raised dark surface */
+  --paper:#0B0D12;        /* "paper" sections, now dark graphite */
+  --sheet:#0F1218;        /* detail sheets */
+  --cream:#E6EDF5;        /* text on dark (cool white) */
+  --ember:#8CC8FF;        /* the one accent: light blue */
+  --ember-deep:#6DB5F5;
+  --ember-soft:#C9E5FF;
+  --clay:#15233A;         /* deep navy (covers, cupboard) */
+  --muted:#8792A2;        /* secondary text */
+  --mute-d:#7D8796;
+  --rule:rgba(230,237,245,.42);
+
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-io:cubic-bezier(.76,0,.18,1);
+
+  --sans:"Inter Tight","Noto Sans Devanagari",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --deva:"Noto Serif Devanagari",serif;
+
+  /* every page is dark now; body.dark just drops to pure ink */
+  --bg:var(--paper);
+  --fg:var(--cream);
+  --sub:var(--muted);
+}
+body.dark{ --bg:var(--ink); --fg:var(--cream); --sub:var(--mute-d); --rule:rgba(230,237,245,.55); }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-user-select:none;user-select:none;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- label system (printed catalogue tags) ---------- */
+.lbl{font:600 10.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule);white-space:nowrap}
+.dv{font-family:"Noto Sans Devanagari",var(--sans);letter-spacing:0;text-transform:none}
+
+/* ---------- top bar (same on every page) ---------- */
+.top{
+  position:fixed;left:0;right:0;top:0;height:84px;z-index:50;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 32px;
+  pointer-events:none;
+}
+.top>*{pointer-events:auto}
+.top .back{justify-self:start}
+.top .back .box{transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
+.top .back:hover .box{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.logo{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ember)}
+.logo .l1{font:700 21px/1 var(--deva);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.logo .l1 svg{width:13px;height:13px;flex:none}
+.logo .l2{font:600 9px/1 var(--sans);letter-spacing:.34em;padding-left:.34em;text-transform:uppercase}
+.nav{justify-self:end;display:flex;gap:18px;align-items:center}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav a[aria-current="page"]{color:var(--ember)}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* ---------- paper grain ---------- */
+.grain{
+  position:fixed;inset:0;z-index:40;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:screen;opacity:.12;
+}
+
+/* ---------- blob cursor ----------
+   A gooey blob: a main drop that squashes and stretches with speed, plus a
+   short trail of drops fused by an SVG blur + alpha-threshold filter.
+   It is drawn in white with mix-blend-mode:difference, so it inverts whatever
+   is under it and stays visible on black, on light blue and on photos alike.
+   Over things that open, it swells into a solid light-blue disc that says
+   OPEN / उघडा. It sits above everything, the intro loader included. */
+.blob,.blob-lbl,.goo-defs{display:none}
+@media (pointer:fine){
+  *,*::before,*::after{cursor:none!important}
+  .goo-defs{display:block;position:absolute;width:0;height:0}
+  .blob{display:block;position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;z-index:2147483647;pointer-events:none;
+    mix-blend-mode:difference;filter:url(#kp-goo);will-change:transform;transition:opacity .25s}
+  .blob i{position:absolute;left:130px;top:130px;border-radius:50%;background:#fff;will-change:transform}
+  .blob .m{width:22px;height:22px;margin:-11px 0 0 -11px;animation:kp-morph 7s ease-in-out infinite}
+  .blob.open{mix-blend-mode:normal}
+  .blob.open i{background:var(--ember)}
+  .blob.off{opacity:0}
+  .blob-lbl{display:flex;position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;z-index:2147483647;pointer-events:none;
+    flex-direction:column;align-items:center;justify-content:center;font:600 11px/1.25 var(--sans);letter-spacing:.1em;color:var(--ink);text-align:center;
+    transform-origin:50% 50%;will-change:transform}
+  .blob-lbl::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px rgba(7,8,11,.9),0 10px 28px rgba(0,0,0,.5);transform:scale(0);transition:transform .35s var(--ease)}
+  .blob-lbl.on::before{transform:scale(1)}
+  .blob-lbl span{position:relative;transform:scale(0);transition:transform .35s var(--ease)}
+  .blob-lbl.on span{transform:scale(1)}
+  .blob-lbl em{display:block;font-style:normal;font-family:"Noto Sans Devanagari",var(--sans);letter-spacing:0;font-size:10px}
+}
+@keyframes kp-morph{
+  0%,100%{border-radius:50% 50% 50% 50% / 50% 50% 50% 50%}
+  25%{border-radius:58% 42% 47% 53% / 45% 56% 44% 55%}
+  50%{border-radius:44% 56% 55% 45% / 56% 44% 56% 44%}
+  75%{border-radius:53% 47% 42% 58% / 48% 53% 47% 52%}
+}
+
+/* ---------- ember page wipe ---------- */
+.wipe{position:fixed;inset:0;z-index:95;background:var(--ember);pointer-events:none;
+  transform:translateY(101%);display:grid;place-items:center;color:var(--ink)}
+.wipe svg{width:46px;height:46px}
+html.wipe-in .wipe{transform:none}
+
+/* ---------- small screens ---------- */
+@media (max-width:767px){
+  .top{height:64px;padding:0 16px}
+  .logo .l1{font-size:16px}
+  .logo .l1 svg{width:10px;height:10px}
+  .logo .l2{font-size:7.5px}
+  .lbl{font-size:9px}
+  .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:1ms!important;animation-duration:1ms!important}
+}

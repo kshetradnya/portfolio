@@ -23,10 +23,10 @@
   --ease:cubic-bezier(.2,.8,.2,1);
   --ease-io:cubic-bezier(.76,0,.18,1);
 
-  --sans:"Inter Tight","Noto Sans Devanagari",system-ui,sans-serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
   --serif:"Instrument Serif",Georgia,serif;
   --display:"Anton",Impact,"Arial Narrow",sans-serif;
-  --deva:"Noto Serif Devanagari",serif;
+  --deva:"Instrument Serif",Georgia,serif;
 
   /* every page is dark now; body.dark just drops to pure ink */
   --bg:var(--paper);
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- label system (printed catalogue tags) ---------- */
 .lbl{font:600 10.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase}
 .box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule);white-space:nowrap}
-.dv{font-family:"Noto Sans Devanagari",var(--sans);letter-spacing:0;text-transform:none}
+.dv{font-family:var(--sans);letter-spacing:0;text-transform:none}
 
 /* ---------- top bar (same on every page) ---------- */
 .top{
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top .back .box{transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
 .top .back:hover .box{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .logo{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ember)}
-.logo .l1{font:700 21px/1 var(--deva);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.logo .l1{font:italic 400 23px/1 var(--deva);letter-spacing:0;display:flex;align-items:center;gap:9px}
 .logo .l1 svg{width:13px;height:13px;flex:none}
 .logo .l2{font:600 9px/1 var(--sans);letter-spacing:.34em;padding-left:.34em;text-transform:uppercase}
 .nav{justify-self:end;display:flex;gap:18px;align-items:center}
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    It is drawn in white with mix-blend-mode:difference, so it inverts whatever
    is under it and stays visible on black, on light blue and on photos alike.
    Over things that open, it swells into a solid light-blue disc that says
-   OPEN / उघडा. It sits above everything, the intro loader included. */
+   OPEN. It sits above everything, the intro loader included. */
 .blob,.blob-lbl,.goo-defs{display:none}
 @media (pointer:fine){
   *,*::before,*::after{cursor:none!important}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .blob-lbl.on::before{transform:scale(1)}
   .blob-lbl span{position:relative;transform:scale(0);transition:transform .35s var(--ease)}
   .blob-lbl.on span{transform:scale(1)}
-  .blob-lbl em{display:block;font-style:normal;font-family:"Noto Sans Devanagari",var(--sans);letter-spacing:0;font-size:10px}
+  .blob-lbl em{display:block;font-style:normal;font-family:var(--sans);letter-spacing:0;font-size:10px}
 }
 @keyframes kp-morph{
   0%,100%{border-radius:50% 50% 50% 50% / 50% 50% 50% 50%}

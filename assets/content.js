@@ -7,9 +7,8 @@ window.KP = {
   name: 'Kshetradnya Patole',
   first: 'KSHETRADNYA',
   last: 'PATOLE',
-  deva: 'क्षेत्रज्ञ पाटोले',
   role: 'Student · Makes things for fun',
-  intro: 'I\'m a student who just likes creating things for fun: a digital library for students, posters and graphics, and STEM projects with kids at Sparks. Somewhere in between I was World Topper in IGCSE Checkpoint, with a distinction in every subject.',
+  intro: 'I\'m a student who just likes creating things for fun: a digital library for students, websites, and STEM projects with kids at Sparks. Somewhere in between I was World Topper in IGCSE Checkpoint, with a distinction in every subject.',
   /* links left as '#' stay hidden on the site until you fill them in */
   contact: {
     email: 'mailto:kshetradnyap@gmail.com',
@@ -57,38 +56,20 @@ window.KP = {
      cat must be one of: BUILD, TEACH, PLAY, REST (the tabs above the shelf).
      scheme: ink | ember | cream | clay | rust     icon: see art.js ICONS      */
   things: [
-    { id:'vibe',    title:'Vibecoding',      lines:['VIBE','CODING'],      roman:'VIBE CODING',    deva:'व्हाइब कोडिंग',  cat:'BUILD', note:'Idea first, code second',
+    { id:'vibe',    title:'Vibecoding',      lines:['VIBE','CODING'],      roman:'VIBE CODING',      cat:'BUILD', note:'Idea first, code second',
       text:'Describe it, build it, fix it, and keep going until it feels right.', scheme:'ink', icon:'code', link:'built.html', linkLabel:'See what I built' },
-    { id:'teach',   title:'Teaching STEM',   lines:['TEACHING','STEM'],    roman:'SHIKAVANE',      deva:'शिकवणे',       cat:'TEACH', note:'500+ kids so far',
+    { id:'teach',   title:'Teaching STEM',   lines:['TEACHING','STEM'],    roman:'STEM WORKSHOPS',             cat:'TEACH', note:'500+ kids so far',
       text:'Watching a kid realise that a battery, two wires and a motor can be anything they want.', scheme:'ember', icon:'bulb', link:'built.html', linkLabel:'See the sessions' },
-    { id:'ngo',     title:'Volunteering',    lines:['VOLUN-','TEERING'],   roman:'SAMAJSEVA',      deva:'समाजसेवा',     cat:'TEACH', note:'With Sparks · 200+ kids',
+    { id:'ngo',     title:'Volunteering',    lines:['VOLUN-','TEERING'],   roman:'WITH SPARKS',           cat:'TEACH', note:'With Sparks · 200+ kids',
       text:'STEM workshops with Sparks, an NGO for young people. More than 200 kids so far, and I learn just as much from them.', scheme:'cream', icon:'hands', link:'https://kshetradnya.github.io/Sparks/', linkLabel:'Visit Sparks' },
-    { id:'design',  title:'Graphic Design',  lines:['GRAPHIC','DESIGN'],   roman:'RACHANA',        deva:'रचना',          cat:'BUILD', note:'3+ years',
-      text:'Logos, posters and infographics: the debate team\'s branding, and the climate and voting campaigns at school.', scheme:'clay', icon:'pencil' },
-    { id:'chess',   title:'Chess',           lines:['CHESS'],              roman:'BUDDHIBAL',      deva:'बुद्धिबळ',       cat:'PLAY',  note:'Your move',
+    { id:'chess',   title:'Chess',           lines:['CHESS'],              roman:'ONE MORE GAME',             cat:'PLAY',  note:'Your move',
       text:'Sixty-four squares, and always one more game.', scheme:'clay', icon:'pawn' },
-    { id:'football', title:'Football',       lines:['FOOTBALL'],           roman:'FOOTBALL',       deva:'फुटबॉल',         cat:'PLAY',  note:'Full time',
+    { id:'football', title:'Football',       lines:['FOOTBALL'],           roman:'FULL TIME',                cat:'PLAY',  note:'Full time',
       text:'A ball, some space and enough people for two teams.', scheme:'rust', icon:'football' },
-    { id:'music',   title:'Music on Repeat', lines:['MUSIC ON','REPEAT'],  roman:'SANGEET',        deva:'संगीत',         cat:'REST',  note:'Always',
+    { id:'music',   title:'Music on Repeat', lines:['MUSIC ON','REPEAT'],  roman:'ON REPEAT',                 cat:'REST',  note:'Always',
       text:'Headphones in, no skips.', scheme:'ember', icon:'note', link:'songs.html', linkLabel:'Hear the songs' },
-    { id:'fits',    title:'Putting Fits Together', lines:['FITS'],          roman:'PEHRAV',         deva:'पेहराव',        cat:'PLAY',  note:'Every morning',
-      text:'Ten pieces in rotation and an opinion about every one of them.', scheme:'cream', icon:'hanger', link:'fits.html', linkLabel:'See the rail' }
-  ],
-
-  /* ---------- My fits (garments on the rail) ----------
-     The garment photos come from one shared sprite sheet (see fits.html).
-     Swap the sheet URL for photos of your own pieces when you have them.   */
-  fits: [
-    { name:'Winged Skull Tee',        note:'Heavy rotation' },          // PLACEHOLDER notes
-    { name:'Heavy Blank Tee — Black', note:'Goes with everything' },
-    { name:'Heavy Blank Tee — White', note:'Handle with care' },
-    { name:'Logo Longsleeve',         note:'Cold mornings' },
-    { name:'Rose & Chain Tee',        note:'Saved for Fridays' },
-    { name:'Varsity Jacket',          note:'The one people ask about' },
-    { name:'Slogan Longsleeve',       note:'Layer piece' },
-    { name:'Arch Logo Hoodie',        note:'Library sessions' },
-    { name:'Barbed Heart Tee',        note:'Weekend wear' },
-    { name:'Black Zip Hoodie',        note:'Never off the chair' }
+    { id:'comic',   title:'Drawing a Comic', lines:['DRAWING A','COMIC'],  roman:'COMING SOON',          cat:'BUILD', note:'Coming soon',
+      text:'Working on a comic of my own about what comes next. The panels are still blank, but not for long.', scheme:'cream', icon:'question', link:'future.html', linkLabel:'Peek at the future' }
   ],
 
   /* ---------- My favourite songs (the record wall) ----------

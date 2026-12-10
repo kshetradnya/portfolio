@@ -9,8 +9,8 @@
 <script>try{if(sessionStorage.getItem('kp-wipe'))document.documentElement.classList.add('wipe-in')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Serif+Devanagari:wght@700&display=swap">
-<link rel="stylesheet" href="assets/theme.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/theme.css?v=6">
 <style>
   :root{--H:min(46vh,31vw)}
   html,body{overflow:hidden}
@@ -100,14 +100,14 @@
 <footer class="foot lbl"><span>© Kshetradnya Patole. All rights reserved.</span><span id="fLinks"></span></footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dT">
-  <button class="close lbl" id="close"><span class="box">Close / <span class="dv">&nbsp;बंद</span></span></button>
+  <button class="close lbl" id="close"><span class="box">Close</span></button>
   <div class="dlogo"></div>
   <div class="dl">
     <div class="dm"><span class="d-s lbl" id="dS"></span></div>
     <div class="dm"><h2 class="d-t" id="dT"></h2></div>
     <div class="dm"><span class="d-m lbl" id="dM"></span></div>
     <div class="dm"><p class="d-p" id="dP"></p></div>
-    <div class="dm"><p class="d-c">One of my favourite things to do. — K.P. <span class="dv" style="font-style:normal">आवडते</span></p></div>
+    <div class="dm"><p class="d-c">One of my favourite things to do. — K.P.</p></div>
     <div class="dm" id="dBw"><a class="d-b lbl" id="dB" href="#"></a></div>
   </div>
   <div class="poster" aria-hidden="true">
@@ -126,13 +126,13 @@
   </div>
 </div>
 
-<script src="assets/content.js?v=4"></script>
-<script src="assets/art.js?v=4"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/content.js?v=6"></script>
+<script src="assets/art.js?v=6"></script>
+<script src="assets/site.js?v=6"></script>
 <script>
 (function(){
   var KP = window.KP, ITEMS = KP.things, N = ITEMS.length, COPIES = Math.max(3, Math.ceil(36 / N)), NV = N * COPIES;
-  var CATS = [['ALL', 'All / <span class="dv">&nbsp;सर्व</span>'], ['BUILD', 'Build'], ['TEACH', 'Teach'], ['PLAY', 'Play'], ['REST', 'Rest']];
+  var CATS = [['ALL', 'All'], ['BUILD', 'Build'], ['TEACH', 'Teach'], ['PLAY', 'Play'], ['REST', 'Rest']];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id) };
   var stage = $('stage'), shelf = $('shelf'), play = $('play'), detail = $('detail');
@@ -202,7 +202,7 @@
   function setActive(i, dir){
     active = i; var t = ITEMS[i];
     swap($('cT'), t.title, dir);
-    swap($('cS'), t.roman + ' / <span class="dv">' + t.deva + '</span>', dir);
+    swap($('cS'), t.roman, dir);
     swap($('cY'), t.cat + ' · ' + t.note, dir);
     moveInd();
   }
@@ -301,11 +301,11 @@
     if (isOpen) return;
     T = Math.round(T);
     var t = ITEMS[active];
-    $('dS').innerHTML = t.roman + ' / <span class="dv">' + t.deva + '</span>';
+    $('dS').textContent = t.roman;
     $('dT').textContent = t.title;
     $('dM').textContent = t.cat + ' / ' + t.note;
     $('dP').textContent = t.text;
-    if (t.link){ $('dBw').style.display = ''; $('dB').href = t.link; $('dB').innerHTML = (t.linkLabel || 'See more') + ' / <span class="dv">&nbsp;अधिक पहा</span>' }
+    if (t.link){ $('dBw').style.display = ''; $('dB').href = t.link; $('dB').innerHTML = (t.linkLabel || 'See more') }
     else $('dBw').style.display = 'none';
     $('pArt').innerHTML = ART.coverInner(t, active, 'po');
     circles.forEach(function(c){ c.setAttribute('r', 0) });

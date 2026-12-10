@@ -86,8 +86,8 @@
         '<rect x="' + (cx - r) + '" y="' + (cy + r * .35) + '" width="' + (2 * r) + '" height="' + r + '" fill="' + c.fg + '" opacity=".14"/>' +
       '</g>' +
       icon(t.icon, cx - r * .62, cy - r * .62, r * 1.24, c.bg === P.ember ? P.ink : c.bg, c.fg) +
-      '<text x="30" y="842" font-family="Noto Serif Devanagari,serif" font-weight="700" font-size="30" fill="' + c.fg + '">' + esc(t.deva) + '</text>' +
-      '<text x="30" y="870" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2.6" fill="' + c.fg + '" opacity=".75">' + esc(t.roman) + '</text>' +
+      '<text x="30" y="846" font-family="Anton,Impact,sans-serif" font-size="30" letter-spacing="1.5" fill="' + c.fg + '">' + esc(t.roman) + '</text>' +
+      '<text x="30" y="872" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2.6" fill="' + c.fg + '" opacity=".75">' + esc(String(t.note || '').toUpperCase()) + '</text>' +
       spark(330, 822, 30, c.ac) +
       '<rect x="370" y="826" width="76" height="40" fill="none" stroke="' + c.fg + '" stroke-width="3"/>' +
       '<text x="408" y="855" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="26" letter-spacing="3" fill="' + c.fg + '">VHS</text>';
@@ -101,7 +101,7 @@
     var M = {
       built:  { bg:P.ember, fg:P.ink,   ac:P.cream, title:'BUILT',  issue:'ISSUE 01', lines:['A LIBRARY','FOR EVERY','STUDENT'], sticker:['500+','KIDS','TAUGHT'] },
       things: { bg:'#DCE7F2', fg:P.ink, ac:P.ember, title:'THINGS', issue:'ISSUE 02', lines:['WHAT I','DO FOR','FUN'] },
-      fits:   { bg:P.ink,   fg:P.cream, ac:P.ember, title:'FITS',   issue:'ISSUE 03', lines:['NO','RESTOCKS'] },
+      future: { bg:P.ink,   fg:P.cream, ac:P.ember, title:'FUTURE', issue:'ISSUE 03', lines:['A COMIC,','COMING','SOON'] },
       songs:  { bg:P.clay,  fg:P.cream, ac:P.ember, title:'SONGS',  issue:'ISSUE 04', lines:['ON','REPEAT,','NO SKIPS'] }
     }[kind];
     var id = 'mg' + kind, art = '';
@@ -118,12 +118,15 @@
         '<rect x="200" y="640" width="480" height="70" fill="' + P.cream + '"/>' +
         '<text x="440" y="690" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" letter-spacing="6" fill="' + P.ink + '">PLAY ▸</text></g>' +
         spark(620, 270, 90, P.ember);
-    } else if (kind === 'fits'){
-      art = '<path d="M436 300 C436 270 470 266 470 240 C470 212 420 210 418 236" fill="none" stroke="' + P.cream + '" stroke-width="12" stroke-linecap="round"/>' +
-        '<path d="M436 300 L160 470 H712Z" fill="none" stroke="' + P.cream + '" stroke-width="12" stroke-linejoin="round"/>' +
-        '<path d="M250 440 L170 520 L230 590 L268 560 L268 850 H604 V560 L642 590 L702 520 L622 440 C590 470 480 480 436 470 C392 480 282 470 250 440Z" fill="' + P.ember + '"/>' +
-        spark(400, 600, 72, P.ink) +
-        '<text x="436" y="760" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="40" letter-spacing="8" fill="' + P.ink + '">K.P.</text>';
+    } else if (kind === 'future'){
+      /* an empty comic page: three panel frames, a question mark, the dot still to come */
+      var fr = 'fill="none" stroke="' + P.cream + '" stroke-width="8"';
+      art = '<rect x="96" y="330" width="680" height="250" ' + fr + '/>' +
+        '<rect x="96" y="604" width="300" height="200" ' + fr + '/>' +
+        '<rect x="420" y="604" width="356" height="200" ' + fr + '/>' +
+        '<text x="436" y="540" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="260" fill="' + P.ember + '">?</text>' +
+        '<circle cx="598" cy="704" r="54" fill="none" stroke="' + P.ember + '" stroke-width="6" stroke-dasharray="14 10"/>' +
+        spark(246, 704, 56, P.ember);
     } else {
       art = '<circle cx="520" cy="580" r="250" fill="' + P.ink + '"/>';
       for (var g = 0; g < 9; g++) art += '<circle cx="520" cy="580" r="' + (230 - g * 18) + '" fill="none" stroke="' + P.cream + '" stroke-opacity=".08" stroke-width="2"/>';
@@ -142,7 +145,7 @@
       '<defs>' + dots(id, M.fg, .1) + '</defs>' +
       '<rect width="872" height="1168" fill="' + M.bg + '"/><rect width="872" height="1168" fill="url(#' + id + ')"/>' +
       '<text x="48" y="66" font-family="Inter Tight,sans-serif" font-weight="600" font-size="22" letter-spacing="5" fill="' + M.fg + '">' + M.issue + ' · 2026</text>' +
-      '<text x="824" y="66" text-anchor="end" font-family="Noto Serif Devanagari,serif" font-weight="700" font-size="26" fill="' + M.fg + '">क्षेत्रज्ञ</text>' +
+      '<text x="824" y="66" text-anchor="end" font-family="Inter Tight,sans-serif" font-weight="600" font-size="22" letter-spacing="5" fill="' + M.fg + '">K.P.</text>' +
       '<text x="52" y="282" font-family="Anton,Impact,sans-serif" font-size="236" fill="' + M.ac + '" textLength="776" lengthAdjust="spacingAndGlyphs">' + M.title + '</text>' +
       '<text x="44" y="272" font-family="Anton,Impact,sans-serif" font-size="236" fill="' + M.fg + '" textLength="776" lengthAdjust="spacingAndGlyphs">' + M.title + '</text>' +
       art + lines + sticker + bar +

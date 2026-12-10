@@ -1,5 +1,5 @@
 /* Shared chrome for every page: top bar, grain, ring cursor, ember page wipe.
-   Each page sets <body data-page="home|built|things|fits|songs">. */
+   Each page sets <body data-page="home|built|things|songs|future">. */
 (function(){
   var SPARK = 'M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z';
   window.SPARK_PATH = SPARK;
@@ -8,16 +8,16 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- top bar ---------- */
-  var pages = [['built','Built','built.html'],['things','Things I do','things.html'],['fits','Fits','fits.html'],['songs','Songs','songs.html']];
+  var pages = [['built','Built','built.html'],['things','Things I do','things.html'],['songs','Songs','songs.html'],['future','Future','future.html']];
   var top = document.createElement('header');
   top.className = 'top';
   var left = page === 'home'
     ? '<span class="back lbl" style="opacity:.9">' + (KP.role || 'Portfolio') + '</span>'
-    : '<a class="back lbl" href="index.html"><span class="box">← Back / <span class="dv">&nbsp;मागे</span></span></a>';
+    : '<a class="back lbl" href="index.html"><span class="box">← Back</span></a>';
   top.innerHTML = left +
     '<a class="logo" href="index.html" aria-label="' + (KP.name||'Home') + ' — home">' +
-      '<span class="l1"><svg viewBox="0 0 46 46" aria-hidden="true"><path fill="currentColor" d="' + SPARK + '"/></svg>' + (KP.deva||'') + '</span>' +
-      '<span class="l2">' + (KP.name||'') + '</span></a>' +
+      '<span class="l1"><svg viewBox="0 0 46 46" aria-hidden="true"><path fill="currentColor" d="' + SPARK + '"/></svg>' + (KP.name||'') + '</span>' +
+      '<span class="l2">Portfolio</span></a>' +
     '<nav class="nav lbl" aria-label="Pages">' + pages.map(function(p){
       return '<a href="' + p[2] + '"' + (p[0] === page ? ' aria-current="page"' : '') + '>' + p[1] + '</a>';
     }).join('') + '</nav>';
@@ -68,7 +68,7 @@
   var TRAIL = reduce ? 0 : 4, SIZES = [16, 13, 10, 8];
   blob.innerHTML = '<i class="m"></i>' + SIZES.slice(0, TRAIL).map(function(s){ return '<i style="width:' + s + 'px;height:' + s + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px"></i>' }).join('');
   var lbl = document.createElement('div'); lbl.className = 'blob-lbl'; lbl.setAttribute('aria-hidden', 'true');
-  C.label('OPEN', 'उघडा');
+  C.label('OPEN', '');
   /* the cursor goes on <html>, after <body>, so it stacks above the intro loader too */
   document.documentElement.appendChild(defs); document.documentElement.appendChild(blob); document.documentElement.appendChild(lbl);
   var drops = [].slice.call(blob.children), main = drops[0], trail = drops.slice(1);

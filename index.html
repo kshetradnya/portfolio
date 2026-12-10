@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kshetradnya Patole — Portfolio</title>
-<meta name="description" content="Kshetradnya Patole: student, builder of a digital library for students, and STEM teacher to 500+ kids.">
+<title>Kshetradnya Patole — a student who makes things for fun</title>
+<meta name="description" content="Kshetradnya Patole is a student who just likes creating things for fun: a digital library for students, graphic design, and STEM workshops for 200+ kids with the Sparks NGO.">
+<meta property="og:title" content="Kshetradnya Patole — a student who makes things for fun">
+<meta property="og:description" content="A student who just likes creating things for fun: a digital library for students, graphic design, and STEM workshops for kids with Sparks.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kshetradnya Patole","alternateName":"क्षेत्रज्ञ पाटोले","description":"A student who just likes creating things for fun: a digital library for students, graphic design, and STEM workshops for kids with the Sparks NGO.","jobTitle":"Student","memberOf":{"@type":"Organization","name":"Sparks","url":"https://kshetradnya.github.io/Sparks/"},"sameAs":["https://github.com/Kshetradnya","https://www.linkedin.com/in/kshetradnya-patole-80535825b/"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%238CC8FF' d='M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z'/%3E%3C/svg%3E">
 <script>try{if(sessionStorage.getItem('kp-wipe'))document.documentElement.classList.add('wipe-in')}catch(e){}</script>
-<script src="assets/loader.js?v=3"></script>
+<script src="assets/loader.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Serif+Devanagari:wght@700&display=swap">
-<link rel="stylesheet" href="assets/theme.css?v=3">
+<link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
   body{overflow-x:hidden}
   body[data-page=home] .top{position:absolute}
@@ -76,6 +80,20 @@
   .stats li:nth-child(even){padding-left:24px}
   .stats b{display:block;font:400 clamp(54px,6vw,92px)/1 var(--display);color:var(--ember)}
   .stats span{display:block;margin-top:10px}
+  .certs{grid-column:1 / -1;margin-top:20px}
+  .certs .ch{color:var(--ember-deep);margin-bottom:14px}
+  .certs .cn{color:var(--muted)}
+  .certs ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule)}
+  .certs li{border-bottom:1px solid var(--rule)}
+  .certs li+li{border-left:1px solid var(--rule)}
+  .certs a{display:block;padding:18px 16px 18px 0;height:100%;transition:color .3s}
+  .certs li+li a{padding-left:16px}
+  .certs b{display:block;font:400 21px/1.15 var(--serif);color:var(--fg);transition:color .3s}
+  .certs a > span{display:block;margin-top:10px;color:var(--muted)}
+  .certs a:hover b{color:var(--ember)}
+  .certs .v{color:var(--ember-deep)}
+  @media (max-width:1100px){.certs ul{grid-template-columns:1fr 1fr}.certs li+li{border-left:0}.certs li:nth-child(even){border-left:1px solid var(--rule)}.certs li+li a{padding-left:0}.certs li:nth-child(even) a{padding-left:16px}}
+  @media (max-width:560px){.certs ul{grid-template-columns:1fr}.certs li:nth-child(even){border-left:0}.certs li:nth-child(even) a{padding-left:0}}
   .toc{grid-column:1 / -1;list-style:none;margin-top:40px;border-top:1px solid var(--rule)}
   .toc a{display:grid;grid-template-columns:70px 1fr auto 40px;align-items:baseline;gap:20px;padding:22px 0 20px;border-bottom:1px solid var(--rule);position:relative}
   .toc a::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
@@ -194,14 +212,18 @@
   <div>
     <p class="eyebrow lbl"><span class="m"><span>About / <span class="dv">माझ्याबद्दल</span></span></span></p>
     <h2 class="ab-h" id="ab-h">
-      <span class="m"><span>I build things</span></span>
-      <span class="m"><span><em>for</em> students, and</span></span>
-      <span class="m"><span>teach kids to build</span></span>
-      <span class="m"><span><em>their own.</em></span></span>
+      <span class="m"><span>I just like</span></span>
+      <span class="m"><span>making things</span></span>
+      <span class="m"><span><em>for fun,</em> and teaching</span></span>
+      <span class="m"><span>kids to <em>make their own.</em></span></span>
     </h2>
     <p class="ab-p"><span class="m"><span id="intro"></span></span></p>
   </div>
   <ul class="stats" id="stats"></ul>
+  <div class="certs">
+    <p class="lbl ch">Certificates / <span class="dv">प्रमाणपत्रे</span> <span class="cn">— done for fun</span></p>
+    <ul id="certs"></ul>
+  </div>
   <ol class="toc" id="toc"></ol>
 </section>
 
@@ -236,7 +258,7 @@
         <nav class="links" aria-label="Footer">
           <div class="col rv" style="transition-delay:.2s"><h4>Work</h4><a href="built.html">What I've built</a><a href="things.html">Things I do</a><a href="#about">About</a></div>
           <div class="col rv" style="transition-delay:.28s"><h4>Me</h4><a href="fits.html">Fits</a><a href="songs.html">Songs</a><a href="#top">Back to top</a></div>
-          <div class="col rv" style="transition-delay:.36s"><h4>Say hi</h4><a id="l-mail" href="#">Email</a><a id="l-ig" href="#">Instagram</a><a id="l-in" href="#">LinkedIn</a></div>
+          <div class="col rv" style="transition-delay:.36s"><h4>Say hi</h4><a id="l-mail" href="#">Email</a><a id="l-ig" href="#">Instagram</a><a id="l-in" href="#">LinkedIn</a><a id="l-gh" href="#">GitHub</a></div>
         </nav>
         <svg class="emb r rv" style="transition-delay:.4s" viewBox="0 0 560 200" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
           <g filter="url(#deboss)" fill="#181D24"><text x="0" y="183" font-family="Instrument Serif,Georgia,serif" font-size="168" textLength="390" lengthAdjust="spacingAndGlyphs">Patole</text>
@@ -268,9 +290,9 @@
   </filter>
 </svg>
 
-<script src="assets/content.js?v=3"></script>
-<script src="assets/art.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/content.js?v=4"></script>
+<script src="assets/art.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 <script>
 /* ---------------- hero: name wordmark + magazine covers ---------------- */
 (function(){
@@ -319,14 +341,18 @@
   document.getElementById('stats').innerHTML = KP.stats.map(function(s, i){
     return '<li><span class="m"><b style="transition-delay:' + (i * .08) + 's">' + s[0] + '</b></span><span class="m"><span class="lbl" style="transition-delay:' + (.1 + i * .08) + 's">' + s[1] + '</span></span></li>';
   }).join('');
-  var rows = [['built.html', 'What I&rsquo;ve <em>built</em>', 'Library · scores · quizzes · STEM'], ['things.html', 'Things I <em>love</em> to do', 'The VHS shelf'], ['fits.html', 'My <em>fits</em>', 'The rail'], ['songs.html', 'Songs on <em>repeat</em>', 'The record wall']];
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch] }) };
+  document.getElementById('certs').innerHTML = (KP.certs || []).map(function(c){
+    return '<li><a href="' + esc(c.link) + '" target="_blank" rel="noopener"><b>' + esc(c.name) + '</b><span class="lbl">' + esc(c.by) + ' · <span class="v">Verify ↗</span></span></a></li>';
+  }).join('');
+  var rows = [['built.html', 'What I&rsquo;ve <em>built</em>', 'Library · STEM · Sparks'], ['things.html', 'Things I <em>love</em> to do', 'The VHS shelf'], ['fits.html', 'My <em>fits</em>', 'The rail'], ['songs.html', 'Songs on <em>repeat</em>', 'The record wall']];
   document.getElementById('toc').innerHTML = rows.map(function(r, i){
     return '<li><a href="' + r[0] + '"><span class="n lbl">0' + (i + 1) + '</span><span class="m"><span class="t">' + r[1] + '</span></span><span class="d lbl">' + r[2] + '</span><span class="ar">→</span></a></li>';
   }).join('');
   var c = KP.contact;
-  [['l-mail', c.email], ['l-ig', c.instagram], ['l-in', c.linkedin]].forEach(function(l){
+  [['l-mail', c.email], ['l-ig', c.instagram], ['l-in', c.linkedin], ['l-gh', c.github]].forEach(function(l){
     var a = document.getElementById(l[0]);
-    if (l[1] && l[1] !== '#') a.href = l[1]; else a.style.display = 'none';
+    if (l[1] && l[1] !== '#'){ a.href = l[1]; if (/^https?:/.test(l[1])){ a.target = '_blank'; a.rel = 'noopener' } } else a.style.display = 'none';
   });
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold:.15 });
   document.querySelectorAll('.about > div, .stats, .toc').forEach(function(el){ io.observe(el) });

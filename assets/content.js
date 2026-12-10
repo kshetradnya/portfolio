@@ -8,39 +8,49 @@ window.KP = {
   first: 'KSHETRADNYA',
   last: 'PATOLE',
   deva: 'क्षेत्रज्ञ पाटोले',
-  role: 'Student · Builder · Teacher',
-  intro: 'I build tools that make studying feel lighter, and I teach kids how to make things with their own hands.',
+  role: 'Student · Makes things for fun',
+  intro: 'I\'m a student who just likes creating things for fun: a digital library for students, posters and graphics, and STEM projects with kids at Sparks. Somewhere in between I was World Topper in IGCSE Checkpoint, with a distinction in every subject.',
   /* links left as '#' stay hidden on the site until you fill them in */
   contact: {
     email: 'mailto:kshetradnyap@gmail.com',
     instagram: '#',                              // PLACEHOLDER
-    linkedin: '#',                               // PLACEHOLDER
-    github: '#'                                  // PLACEHOLDER
+    linkedin: 'https://www.linkedin.com/in/kshetradnya-patole-80535825b/',
+    github: 'https://github.com/Kshetradnya'
   },
+  sparks: 'https://kshetradnya.github.io/Sparks/',
   stats: [
-    ['500+', 'kids taught STEM'],
-    ['2', 'STEM sessions run'],
+    ['500+', 'kids across 2 STEM sessions'],
+    ['200+', 'kids taught in Sparks STEM workshops'],
     ['1', 'digital library built'],
-    ['1', 'NGO, teaching the youth']
+    ['5', 'certificates, for fun']
+  ],
+
+  /* ---------- Certificates (listed in the About section) ---------- */
+  certs: [
+    { name: 'Programming for Everybody (Python)', by: 'University of Michigan', link: 'https://coursera.org/share/5fe10e8d703bd8ff581af87e5218d1bd' },
+    { name: 'Foundations of AI & Machine Learning', by: 'Microsoft', link: 'https://coursera.org/share/b60fbb97e6a5456db8acb0e2de9ed7db' },
+    { name: 'Generative AI Fundamentals', by: 'IBM', link: 'https://www.coursera.org/account/accomplishments/verify/U34D7NOIABYF' },
+    { name: 'Preparing Data for Analysis with Excel', by: 'Microsoft', link: 'https://www.coursera.org/account/accomplishments/records/ZXRS0PYO6QFM' },
+    { name: 'Innovating with Google Cloud AI', by: 'Google Cloud', link: 'https://www.coursera.org/account/accomplishments/records/LVQQ4ER0KK63' }
   ],
 
   /* ---------- What I've built (the curved gallery) ----------
      code = the short label on each card and in the big scrambling title. */
   built: [
     { name: 'The Digital Library', code: 'DGT LIB', tab: 'LIBRARY', stat: 'Textbook solutions · every subject',
-      text: 'A digital library where students can find textbook solutions across subjects, all in one place and free to open.', link: '' },
-    { name: 'Perfectly Sorted', code: 'SRT IDX', tab: 'INDEX', stat: 'Board → class → subject → chapter',
-      text: 'Every solution filed by board, class, subject and chapter, so the answer you need is never more than a few clicks away.', link: '' },
+      text: 'A digital library where students can find textbook solutions across subjects, all in one place.', link: '' },
+    { name: 'Perfectly Sorted', code: 'SRT IDX', tab: 'INDEX', stat: 'Every solution in its place',
+      text: 'Every solution sorted, so the answer you need is never more than a few clicks away.', link: '' },
     { name: 'The Scoring System', code: 'SCR SYS', tab: 'SCORES', stat: 'Points for every problem solved',
       text: 'A scoring system that turns practice into progress you can actually see, problem by problem.', link: '' },
     { name: 'Quizzes', code: 'QZ ENG', tab: 'QUIZ', stat: 'Revision, but as a game',
       text: 'Short quizzes that check what stuck, built right into the library so studying and testing live side by side.', link: '' },
     { name: 'STEM Session 01', code: 'STM 01', tab: 'STEM 01', stat: 'Hands-on projects with kids',
-      text: 'A room full of curious kids, a table full of parts, and STEM projects they got to build and take home.', link: '' },
+      text: 'A room full of curious kids, a table full of parts, and STEM projects built with their own hands.', link: '' },
     { name: 'STEM Session 02', code: 'STM 02', tab: 'STEM 02', stat: '500+ kids across both sessions',
-      text: 'Round two. Across the two sessions, more than 500 kids built their first STEM projects.', link: '' },
-    { name: 'Teaching with an NGO', code: 'NGO YTH', tab: 'NGO', stat: 'Volunteer teacher',
-      text: 'Part of an NGO that teaches young people, because the best way to learn something is to teach it.', link: '' }
+      text: 'Round two. Across the two sessions, more than 500 kids got hands-on with STEM.', link: '' },
+    { name: 'Sparks Workshops', code: 'SPK NGO', tab: 'SPARKS', stat: '200+ kids taught STEM',
+      text: 'I\'m part of Sparks, an NGO that runs hands-on STEM workshops for young people. Through its workshops I\'ve taught STEM to more than 200 kids.', link: 'https://kshetradnya.github.io/Sparks/' }
   ],
 
   /* ---------- My favourite things to do (VHS shelf) ----------
@@ -51,8 +61,10 @@ window.KP = {
       text:'Describe it, build it, fix it, and keep going until it feels right.', scheme:'ink', icon:'code', link:'built.html', linkLabel:'See what I built' },
     { id:'teach',   title:'Teaching STEM',   lines:['TEACHING','STEM'],    roman:'SHIKAVANE',      deva:'शिकवणे',       cat:'TEACH', note:'500+ kids so far',
       text:'Watching a kid realise that a battery, two wires and a motor can be anything they want.', scheme:'ember', icon:'bulb', link:'built.html', linkLabel:'See the sessions' },
-    { id:'ngo',     title:'Volunteering',    lines:['VOLUN-','TEERING'],   roman:'SAMAJSEVA',      deva:'समाजसेवा',     cat:'TEACH', note:'With the NGO',
-      text:'Teaching young people with an NGO, and learning just as much from them.', scheme:'cream', icon:'hands' },
+    { id:'ngo',     title:'Volunteering',    lines:['VOLUN-','TEERING'],   roman:'SAMAJSEVA',      deva:'समाजसेवा',     cat:'TEACH', note:'With Sparks · 200+ kids',
+      text:'STEM workshops with Sparks, an NGO for young people. More than 200 kids so far, and I learn just as much from them.', scheme:'cream', icon:'hands', link:'https://kshetradnya.github.io/Sparks/', linkLabel:'Visit Sparks' },
+    { id:'design',  title:'Graphic Design',  lines:['GRAPHIC','DESIGN'],   roman:'RACHANA',        deva:'रचना',          cat:'BUILD', note:'3+ years',
+      text:'Logos, posters and infographics: the debate team\'s branding, and the climate and voting campaigns at school.', scheme:'clay', icon:'pencil' },
     { id:'chess',   title:'Chess',           lines:['CHESS'],              roman:'BUDDHIBAL',      deva:'बुद्धिबळ',       cat:'PLAY',  note:'Your move',
       text:'Sixty-four squares, and always one more game.', scheme:'clay', icon:'pawn' },
     { id:'football', title:'Football',       lines:['FOOTBALL'],           roman:'FOOTBALL',       deva:'फुटबॉल',         cat:'PLAY',  note:'Full time',

@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What I've built — Kshetradnya Patole</title>
+<meta name="description" content="Kshetradnya Patole, a student who just likes creating things for fun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%238CC8FF' d='M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z'/%3E%3C/svg%3E">
 <script>try{if(sessionStorage.getItem('kp-wipe'))document.documentElement.classList.add('wipe-in')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Serif+Devanagari:wght@700&display=swap">
-<link rel="stylesheet" href="assets/theme.css?v=3">
+<link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
   /* What I've built: a curved WebGL strip of project posters seen through a glass slab. */
   :root{--txt:#E6EDF5;--mute:rgba(230,237,245,.56);--base:#07080B;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
@@ -109,8 +110,8 @@
   </div>
 </div>
 
-<script src="assets/content.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/content.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
@@ -134,7 +135,7 @@
         while (bx < 610){ var w = 18 + ((bx * 7 + r * 13) % 26), h = 70 + ((bx * 3 + r * 29) % 50); if (bx + w > 620) break;
           x.fillStyle = ((bx + r) % 5 === 0) ? ac : fg; x.fillRect(bx, by + 120 - h, w, h); bx += w + 5 } x.fillStyle = fg }
     } else if (m === 1){ /* perfectly sorted: an index tree */
-      var lv = ['BOARD', 'CLASS', 'SUBJECT', 'CHAPTER'];
+      var lv = ['LIBRARY', 'SUBJECT', 'TEXTBOOK', 'SOLUTION'];
       x.lineWidth = 3; x.font = '500 24px "JetBrains Mono", monospace';
       for (var i = 0; i < 4; i++){ var yy = 250 + i * 110, xx = 70 + i * 70;
         if (i){ x.beginPath(); x.moveTo(xx - 46, yy - 70); x.lineTo(xx - 46, yy - 10); x.lineTo(xx - 12, yy - 10); x.stroke() }
@@ -360,7 +361,7 @@
   var toastT;
   function toast(s){ var t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on') }, 1800) }
   act($('nIdx'), function(){ toast(('0' + N).slice(-2) + ' things built — scroll to browse') });
-  act($('nAbout'), function(){ toast(KP.role || 'Student · Builder · Teacher') });
+  act($('nAbout'), function(){ toast(KP.role || 'Student · Makes things for fun') });
   act($('nGrid'), function(){
     gridT = gridT ? 0 : 1; body.classList.toggle('grid', !!gridT);
     var now = performance.now() / 1000; cards.forEach(function(c){ c.revStart = now + Math.random() * .12 - t0; c.revDur = .75 });

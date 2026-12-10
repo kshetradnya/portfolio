@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Things I love to do — Kshetradnya Patole</title>
+<meta name="description" content="Kshetradnya Patole, a student who just likes creating things for fun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='%238CC8FF' d='M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z'/%3E%3C/svg%3E">
 <script>try{if(sessionStorage.getItem('kp-wipe'))document.documentElement.classList.add('wipe-in')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&family=Noto+Serif+Devanagari:wght@700&display=swap">
-<link rel="stylesheet" href="assets/theme.css?v=3">
+<link rel="stylesheet" href="assets/theme.css?v=4">
 <style>
   :root{--H:min(46vh,31vw)}
   html,body{overflow:hidden}
@@ -125,9 +126,9 @@
   </div>
 </div>
 
-<script src="assets/content.js?v=3"></script>
-<script src="assets/art.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/content.js?v=4"></script>
+<script src="assets/art.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 <script>
 (function(){
   var KP = window.KP, ITEMS = KP.things, N = ITEMS.length, COPIES = Math.max(3, Math.ceil(36 / N)), NV = N * COPIES;
@@ -136,8 +137,8 @@
   var $ = function(id){ return document.getElementById(id) };
   var stage = $('stage'), shelf = $('shelf'), play = $('play'), detail = $('detail');
   document.querySelector('.dlogo').innerHTML = document.querySelector('.top .logo').outerHTML;
-  $('fLinks').innerHTML = [['Email', KP.contact.email], ['IG', KP.contact.instagram], ['IN', KP.contact.linkedin]].filter(function(l){ return l[1] && l[1] !== '#' })
-    .map(function(l){ return '<a href="' + l[1] + '">' + l[0] + '</a>' }).join(' / ');
+  $('fLinks').innerHTML = [['Email', KP.contact.email], ['IG', KP.contact.instagram], ['IN', KP.contact.linkedin], ['GH', KP.contact.github]].filter(function(l){ return l[1] && l[1] !== '#' })
+    .map(function(l){ return '<a href="' + l[1] + '"' + (/^https?:/.test(l[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + l[0] + '</a>' }).join(' / ');
 
   /* tabs */
   var tabs = $('tabs'), ind = $('ind');
